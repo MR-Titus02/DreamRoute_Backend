@@ -1,6 +1,8 @@
+import 'dotenv/config';
+// Database + Server startup
+import pool from './config/db.js';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import helmet from 'helmet';
 import mysql from 'mysql2/promise';
 import cookieParser from 'cookie-parser';
@@ -32,7 +34,6 @@ import notFound from './middlewares/notFound.js';
 
 import './config/passport.js';
 
-dotenv.config();
 const app = express();
 
 // CORS
@@ -108,7 +109,21 @@ app.use(errorHandler);
 // URL-encoded data (if needed)
 app.use(express.urlencoded({ extended: true }));
 
-// DB + Server start
-const connection = await mysql.createConnection(process.env.DATABASE_URL);
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+const startServer = async () => {
+  try {
+    await pool.query('SELECT 1');
+
+    console.log('MySQL database connected successfully');
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Failed to connect to MySQL:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

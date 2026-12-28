@@ -5,3 +5,8 @@ requests.rest
 logs/
 *.log
 tools/
+
+node_modules/
+.env
+.env.*
+!.env.example
