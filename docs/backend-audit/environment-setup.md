@@ -48,4 +48,3 @@ No secret values are included here. The project `.env.example` documents databas
 - Test provider calls only with test credentials and quotas.
 - Exercise Stripe webhook signing with Stripe CLI/test mode after fixing raw-body middleware.
 - Never include `.env`, tokens, passwords, log records, or real user data in audit artifacts.
-

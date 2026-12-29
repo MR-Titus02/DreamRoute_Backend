@@ -26,8 +26,7 @@ router.put('/:id',
     [
         body('name').notEmpty().withMessage('Name is required'),
         body('email').isEmail().withMessage('Enter a valid email'),
-        body('address').notEmpty().withMessage('Address is required'),
-        body('phone').notEmpty().withMessage('Phone number is required')
+        body('address').notEmpty().withMessage('Address is required')
     ],
     verifyToken,  updateInstitution);
 

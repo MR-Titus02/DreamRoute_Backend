@@ -71,4 +71,3 @@ This plan avoids a rewrite. First establish a trustworthy schema and safe baseli
 1. Review the dirty worktree changes and recover a trusted, sanitized MySQL schema/migration source.
 2. Immediately remove the public admin signup and secure the public institution-request approval endpoints; review/rotate the Groq credential privately.
 3. Add focused auth/authorization and schema-backed integration tests, including a Stripe test webhook after correcting raw-body ordering.
-

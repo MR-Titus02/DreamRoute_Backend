@@ -90,4 +90,3 @@ All listed routes are mounted by `server.js` unless noted. The server uses `http
 - `routes/analytics.route.js` is mounted and returns significant private user data without auth.
 - `GET /api/users/me` and `PUT /api/institutions/update` are shadowed by earlier dynamic routes.
 - No obvious unresolved controller import was found in the mounted route imports, but a complete application module-load/integration test was not run.
-

@@ -1,6 +1,6 @@
 # DreamRoute Backend Audit
 
-**Audit date:** 2026-10-22  
+**Audit date:** 2026-10-22
 **Scope:** The backend workspace as checked out in this editor, including current uncommitted files. No application source or configuration was changed for this audit.
 
 ## Executive summary
@@ -51,4 +51,3 @@ There are additional inconsistencies: user/course routes expose data without aut
 - The SQL model described here is inferred from statements in controllers/models/routes. It is not a verified schema and is not asserted to match a database on this computer or elsewhere.
 - The request sample `requests.rest` contains examples labeled as working, but these are historical author notes rather than test evidence. Their values are not treated as verified contracts.
 - The only executable validation run was a syntax parse of 58 JavaScript files with Node.js v24.20.0. No server, database, third-party API, migration, or test suite was run.
-

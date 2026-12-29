@@ -61,7 +61,6 @@ export async function register(req, res) {
     res.status(201).json({
       message: 'User registered successfully',
       token: accessToken,
-      refreshAccessToken: refreshToken,
       user: {
         id: userId,
         email,
@@ -72,13 +71,13 @@ export async function register(req, res) {
       },
     });
 
-    await logUserAction(userId, 'User registered', JSON.stringify(req.body));
+    await logUserAction(userId, 'User registered', JSON.stringify({ email, role, name }));
     await sendTemplateEmail(email, 'register', { name });
 
   } catch (error) {
     console.error('Register Error:', error);
     res.status(500).json({ message: 'Server error during registration' });
-    await logUserAction(null, 'Registration failed', JSON.stringify(req.body));
+    await logUserAction(null, 'Registration failed', JSON.stringify({ email: req.body?.email }));
   }
 }
 
@@ -169,7 +168,6 @@ export async function login(req, res) {
     res.json({
       message: 'Login successful',
       token: accessToken,
-      refreshAccessToken: refreshToken,
       user: {
         id: user.id,
         email: user.email,
@@ -191,8 +189,6 @@ export async function login(req, res) {
 export const refreshAccessToken = async (req, res) => {
   try {
     const refreshToken = req.cookies.refreshToken;
-    console.log("Incoming refresh token:", refreshToken);
-
     if (!refreshToken) {
       return res.status(401).json({ message: 'Refresh token missing' });
     }

@@ -76,4 +76,3 @@
 - `tools/combine.js` writes `combined-output.txt`, but it is ignored/not part of the app workflow.
 - `config/aiClient.js`, `config/cloudinary.js`, `models/subscriptionModel.js`, and several controller exports are not wired into runtime routes.
 - The two roadmap controllers and distinct table models look like parallel/abandoned alternatives, but their history is unavailable; they should not be deleted until product/frontend contracts are checked.
-

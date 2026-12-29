@@ -66,6 +66,7 @@ export const handleWebhook = async (req, res) => {
       const stripeSubscriptionId = session.subscription;
 
       try {
+        const subscription = await stripe.subscriptions.retrieve(stripeSubscriptionId);
         await pool.query(
           `INSERT INTO subscriptions
             (user_id, stripe_customer_id, stripe_subscription_id, plan, status, current_period_end)
@@ -82,12 +83,13 @@ export const handleWebhook = async (req, res) => {
             stripeSubscriptionId,
             plan,
             'active',
-            new Date(session.expires_at * 1000),
+            new Date(subscription.current_period_end * 1000),
           ]
         );
         console.log(`✅ User ${userId} subscription inserted/updated.`);
       } catch (err) {
         console.error('Error inserting subscription:', err.message);
+        return res.status(500).json({ error: 'Failed to persist subscription.' });
       }
 
       break;
@@ -97,12 +99,14 @@ export const handleWebhook = async (req, res) => {
       const invoice = event.data.object;
 
       try {
+        const subscription = await stripe.subscriptions.retrieve(invoice.subscription);
         await pool.query(
           'UPDATE subscriptions SET status = ?, current_period_end = ? WHERE stripe_subscription_id = ?',
-          ['active', new Date(invoice.period_end * 1000), invoice.subscription]
+          ['active', new Date(subscription.current_period_end * 1000), invoice.subscription]
         );
       } catch (err) {
         console.error('Error updating invoice success:', err.message);
+        return res.status(500).json({ error: 'Failed to persist subscription renewal.' });
       }
 
       break;
@@ -118,6 +122,7 @@ export const handleWebhook = async (req, res) => {
         );
       } catch (err) {
         console.error('Error updating invoice failure:', err.message);
+        return res.status(500).json({ error: 'Failed to persist subscription status.' });
       }
 
       break;

@@ -49,6 +49,18 @@ export const generateRoadmap = async (req, res) => {
       });
     }
 
+    const [[profile]] = await db.query(
+      `SELECT age, education_level, location, interest_areas, preferred_career,
+              budget, dream_company, experience, certifications
+       FROM career_profiles
+       WHERE user_id = ?`,
+      [userId]
+    );
+
+    if (!profile) {
+      return res.status(404).json({ error: "Career profile not found." });
+    }
+
     // No roadmap exists — generate via OpenAI
     const courseList = courses
       .map(c => `(${c.id}) ${c.title} - ${c.description} [institution_id: ${c.institution_id}]`)
@@ -69,13 +81,15 @@ export const generateRoadmap = async (req, res) => {
 Generate a detailed technical career roadmap in valid JSON format only.
 
 User Profile:
-- Age: ${user.age}
-- Education Level: ${user.educationLevel}
-- Location: ${user.location}
-- Skills: ${user.skills}
-- Career Goal: ${user.careerGoal}
-- Budget: ${user.budget}
-- Dream Company: ${user.dreamCompany}
+- Age: ${profile.age}
+- Education Level: ${profile.education_level}
+- Location: ${profile.location}
+- Interests: ${profile.interest_areas}
+- Preferred Career: ${profile.preferred_career}
+- Budget: ${profile.budget}
+- Dream Company: ${profile.dream_company}
+- Experience: ${profile.experience}
+- Certifications: ${profile.certifications}
 
 INSTRUCTIONS:
 - Suggest a suitable career title.

@@ -72,13 +72,12 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-// Stripe webhook raw parser BEFORE express.json
-// app.use('/api/payment', express.raw({ type: 'application/json' }));
-// All other routes use JSON parser
+app.use('/api/payment/webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/auth', googleRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/institutions', institutionRoutes);
@@ -117,8 +116,9 @@ const startServer = async () => {
 
     console.log('MySQL database connected successfully');
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+    const HOST = process.env.HOST || '0.0.0.0';
+    app.listen(PORT, HOST, () => {
+      console.log(`Server running on ${HOST}:${PORT}`);
     });
   } catch (error) {
     console.error('Failed to connect to MySQL:', error.message);

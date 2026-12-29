@@ -88,7 +88,6 @@ export const completeProfile = async (req, res) => {
 export const getCurrentUser = async (req, res) => {
   try {
     const userId = req.user?.userId || req.user?.id; // Handle both JWT and Passport sessions
-    console.log("Session user:", req.user);
     if (!userId) return res.status(401).json({ message: "Unauthorized" });
 
     const [rows] = await pool.query("SELECT id, name, email, role FROM users WHERE id = ?", [userId]);

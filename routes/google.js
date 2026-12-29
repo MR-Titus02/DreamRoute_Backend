@@ -22,7 +22,7 @@ router.get(
     // ✅ Generate JWT token
     const token = jwt.sign(
       {
-        id: user.id,
+        userId: user.id,
         email: user.email,
         role: user.role,
       },
@@ -64,7 +64,7 @@ router.get(
   (req, res) => {
     const user = req.user;
     const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
+      { userId: user.id, email: user.email, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '7d' }
     );
